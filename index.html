@@ -16,6 +16,7 @@
   var CHE_DO = 'nhung';
 </script>
 <title>KQCT-ANHK_CM</title>
+<!-- Trang khởi động bản 2 (07/12/2026): nền mặt trống đồng – file trong-dong.webp tải lên cùng index.html và sw.js -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -32,10 +33,21 @@
   html, body { margin: 0; height: 100%; background: #2A3420; overflow: hidden; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
   #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #F3F1EA; opacity: 0; transition: opacity .25s; }
   #app.on { opacity: 1; }
-  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #F6D58A; text-align: center; padding: 24px; }
-  #splash img { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #F6D58A; text-align: center; padding: 24px; overflow: hidden; isolation: isolate;
+    background: radial-gradient(circle at 50% 45%, #35422A 0, #2A3420 48%, #1E2616 100%); }
+  /* Mặt trống đồng làm nền: tâm ngôi sao trống trùng tâm logo, quay rất chậm (ảnh trong-dong.webp ~115 KB, được lưu sẵn trên máy) */
+  #splash .mark { position: relative; width: 132px; height: 132px; --d: clamp(520px, 150vmin, 960px); }
+  #splash .logo { position: relative; z-index: 1; width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 0 0 6px rgba(42,52,32,.85), 0 14px 40px rgba(0,0,0,.5); }
+  #splash .drum { position: absolute; z-index: 0; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); pointer-events: none; user-select: none;
+    opacity: .36; -webkit-mask-image: radial-gradient(circle closest-side, #000 74%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 74%, transparent 100%);
+    animation: drumIn 1.6s cubic-bezier(.2,.7,.2,1) both, drumSpin 300s linear infinite; }
+  @keyframes drumIn { from { opacity: 0; scale: .92; } to { opacity: .36; scale: 1; } }
+  @keyframes drumSpin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { #splash .drum { animation: none; } }
+  #splash b, #splash small { position: relative; z-index: 1; text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 16px #2A3420, 0 0 6px #2A3420; }
   #splash b { font-size: 18px; letter-spacing: .4px; color: #fff; }
-  #splash small { font-size: 13px; opacity: .85; }
+  #splash small { font-size: 13px; opacity: .92; }
+  #splash .dots, #splash #direct { position: relative; z-index: 1; }
   .dots { display: flex; gap: 7px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: #F2A516; animation: d 1s infinite ease-in-out; }
   .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
   @keyframes d { 0%, 80%, 100% { opacity: .25; transform: scale(.8); } 40% { opacity: 1; transform: scale(1); } }
@@ -48,7 +60,9 @@
   #instBtn { display: none; background: #F2A516; color: #1C2315; } #guideBtn { background: rgba(255,255,255,.14); color: #fff; }
   /* Hướng dẫn chi tiết iPhone / Android */
   #guide { position: fixed; inset: 0; z-index: 9; background: #F3F1EA; color: #1F2617; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  #guide .gh { position: sticky; top: 0; background: #2A3420; color: #fff; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; display: flex; align-items: center; gap: 12px; }
+  #guide .gh { position: sticky; top: 0; z-index: 2; overflow: hidden; background: #2A3420; color: #fff; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; display: flex; align-items: center; gap: 12px; }
+  #guide .gh::after { content: ""; position: absolute; right: -96px; top: 50%; width: 250px; height: 250px; margin-top: -125px; background: url(trong-dong.webp) center / contain no-repeat; opacity: .2; pointer-events: none; }
+  #guide .gh > * { position: relative; z-index: 1; }
   #guide .gh img { width: 40px; height: 40px; border-radius: 10px; } #guide .gh b { flex: 1; font-size: 16px; } #guide .gh small { display: block; font-weight: 400; font-size: 12px; color: #F6D58A; }
   #guide .gh button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 14px; }
   #guide .tabs { display: flex; gap: 6px; margin: 14px 16px 4px; background: #E4E1D4; border-radius: 13px; padding: 4px; }
@@ -68,7 +82,7 @@
 </head>
 <body>
 <div id="splash">
-  <img src="apple-touch-icon.png" alt="Đội ANHK Cà Mau">
+  <div class="mark"><img class="drum" src="trong-dong.webp" alt="" aria-hidden="true" decoding="async" draggable="false"><img class="logo" src="apple-touch-icon.png" alt="Đội ANHK Cà Mau"></div>
   <b>KQCT-ANHK_CM</b>
   <small>Theo dõi kết quả công tác – Đội An ninh hàng không</small>
   <div class="dots"><i></i><i></i><i></i></div>

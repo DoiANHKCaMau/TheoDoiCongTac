@@ -1,9 +1,9 @@
 /* Service worker của trang khởi động KQCT-ANHK_CM.
  * Giúp Android (Chrome, Cốc Cốc, Edge, Samsung Internet) cài được như một ứng dụng:
  * có biểu tượng, tên KQCT-ANHK_CM, mở toàn màn hình.
- * Chỉ lưu sẵn trang khởi động và biểu tượng; KHÔNG lưu dữ liệu cán bộ (dữ liệu vẫn ở Google). */
-var CACHE = 'kqct-khoidong-v1';
-var FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './favicon.png'];
+ * Chỉ lưu sẵn trang khởi động, biểu tượng và ảnh nền trống đồng; KHÔNG lưu dữ liệu cán bộ (dữ liệu vẫn ở Google). */
+var CACHE = 'kqct-khoidong-v2';
+var FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './favicon.png', './trong-dong.webp'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });
